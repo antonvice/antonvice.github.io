@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Anton Vice’s AI engineering projects, research papers, résumés, and writing on building software.">
-    <title>Anton Vice</title>
+    <title>Anton Vice · The AI Whisperer</title>
     <script>
       // Astro serves public/ at the site root. A directly opened source file lives two levels below it.
       if (location.protocol === "file:" && location.pathname.endsWith("/src/pages/index.html")) {
@@ -32,6 +32,7 @@
       }
       .site-header, footer { text-align: center; }
       h1 { margin: 12px 0 16px; font-size: clamp(36px, 6.4vw, 72px); font-style: italic; line-height: 1.1; letter-spacing: -1.5px; }
+      .site-header .byline { display: block; width: fit-content; margin: -8px auto 10px; color: #a6cbb9; font: 13px/1.5 "Courier New", monospace; text-underline-offset: 3px; }
       .word-art {
         display: inline-block;
         color: #8fffd1;
@@ -97,6 +98,8 @@
       .manifesto-quote { margin: 0 0 18px; padding-left: 12px; border-left: 2px solid #79a995; }
       .manifesto-quote blockquote { margin: 0; }
       .manifesto-quote figcaption { font-size: 14px; }
+      .evaluation-notes { max-width: 78ch; margin: auto; padding: 16px clamp(12px, 3vw, 32px) 24px; line-height: 1.55; }
+      .evaluation-notes h3 { color: #ffe792; }
       .manifesto-reading { margin-top: 24px; padding-top: 12px; border-top: 1px dotted #37624f; font-size: 14px; }
       .manifesto-reading summary { cursor: pointer; color: #e6d88d; }
       .manifesto-body > summary { width: fit-content; cursor: pointer; color: #e6d88d; }
@@ -170,6 +173,7 @@
     <header class="site-header" id="top">
       <small class="welcome"><span class="star" aria-hidden="true">✦</span> <span lang="zh-Hant">歡迎光臨</span> · <span lang="ja">ようこそ</span> · WELCOME <span class="star" aria-hidden="true">✦</span></small>
       <h1><span class="word-art">Anton Vice</span></h1>
+      <a class="byline" href="https://x.com/og_aiwhisperer" aria-label="The AI Whisperer on X, @og_aiwhisperer">The AI Whisperer</a>
       <p class="role">
         <span class="role-description">AI product, systems, infrastructure, and security engineer</span>
         <span class="role-visual" aria-hidden="true">
@@ -197,7 +201,7 @@
 
     <nav class="contents" id="index" aria-label="On this page">
       <span aria-hidden="true">jump to</span>
-      <a href="#profile">profile</a><a href="#manifesto">manifesto</a><a href="#projects">projects</a><a href="#research">research</a>
+      <a href="#profile">profile</a><a href="#manifesto">manifesto</a><a href="#model-evaluation">model evaluation</a><a href="#projects">projects</a><a href="#research">research</a>
     </nav>
     <main>
     <div class="page">
@@ -205,8 +209,9 @@
         <section id="profile" aria-labelledby="profile-heading">
           <h2 id="profile-heading">profile / <span lang="ja">自己紹介</span></h2>
           <div class="profile-copy">
-            <p class="bio">I break and fix things.</p>
+            <p class="bio">I build AI systems and find out where they break.</p>
             <p class="location">St. Pete, FL</p>
+            <p class="interests">I build benchmarks for the decisions I hand to agents. Sometimes the hardest call is whether to keep working, ask me a question, or leave me alone. <a href="https://aipressroom.com/anton-vice-grably-interview/">My AIPressRoom interview on human data</a>.</p>
             <p class="interests">Robots <em>(beep boop bop)</em> · AI agents · AI ethics · AI security · Blockchain · AI and data infrastructure</p>
             <div class="studies">
               <p><strong>Florida International University</strong><br>B.A. in Philosophy<br><small>Minor in Psychology</small></p>
@@ -230,77 +235,13 @@
           <div class="manifesto-copy">
             <h3>What am I if AI writes the code?</h3>
 
-            <p>My background is in software engineering and data science. I used to spend much of my time writing code by hand. AI writes most of my code now, and I get better implementations faster. That changed where I spend my time.</p>
+            <p>I’m a software engineer and a data scientist. My agents already write most of my code. For the kind of engineering I do, <strong>taming the agent is the job.</strong> I put it somewhere I can watch it make choices. I change what it knows, what it can do, or what earns it a good score, and see which choices change. On Medium I signed my work “Anton [The AI Whisperer] Vice.” This is what I mean by that name.</p>
 
+            <p>At Grably I put that judgment into practice. Give two agents the same song and ask each to pick out the drummer. Now I have something I can listen to, measure, and get wrong myself. <a href="#grably-bench">The benchmarks I built at Grably →</a></p>
             <details class="manifesto-body">
               <summary><span class="expand-label">Expand manifesto</span><span class="collapse-label">Collapse manifesto</span></summary>
-              <p>Gergely Orosz dates the turning point to late 2025, when Gemini 3, Opus 4.5, and GPT-5.2 came out. He began shipping changes agents wrote after reviewing and testing them himself. Boris Cherny reported that Claude Code wrote every line of his contributions for a month. David Heinemeier Hansson described working with agents that could use the terminal, look up documentation, and run tests. <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">[Orosz]</a> <a href="https://world.hey.com/dhh/promoting-ai-agents-3ee04945">[Hansson]</a></p>
-
-              <p>If I delegate the coding, what am I responsible for?</p>
-
-              <figure class="manifesto-quote">
-                <blockquote cite="https://www.reddit.com/r/AI_Agents/comments/1ie9ra0/comment/ma5yxdo/">
-                  <p>We'll end up being like architects. We won't need to know the chemical composition of bricks, let alone how they were made. All we will do is know where to place them in novel ways to solve a problem.</p>
-                  <p>If AI isn't going to assume a state where it seeks to live out a human experience, it won't have problems of its own to solve, but we humans will always do.</p>
-                  <p>Guys, AI is a tool, and the user and the one who helps the user maximise its usage will never run out of vogue.</p>
-                </blockquote>
-                <figcaption><a href="https://www.reddit.com/r/AI_Agents/comments/1ie9ra0/comment/ma5yxdo/">u/ParkingBake2722 on r/AI_Agents</a></figcaption>
-              </figure>
-
-              <p>I start with the people who have the problem. They know what slows them down and what would make their work easier. I use that to decide what to build, choose the components, and test how they behave together. Once the system is in use, I work with those same people to fix what the first version missed.</p>
-
-              <p>I hand off routine tickets and use agents to prototype across the frontend and backend. Product managers and founders can bring their own working prototypes to customers. I work with them to figure out what the prototype gets right and what a production version needs. I own the architecture and the testing that get it there. <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">[Orosz]</a></p>
-
-              <p>It can take minutes for an agent to generate a pull request and hours for a person to understand it. If changes pile up, it's easier to miss regressions and leave behind code nobody wants to touch. Extra services can also mean extra compute bills. Cortex reported that pull requests per author and change failure rates both rose in the organizations it studied. <a href="https://www.cortex.io/post/ai-is-making-engineering-faster-but-not-better-state-of-ai-benchmark-2026">[Cortex benchmark]</a></p>
-
-              <p>I spend more time reviewing code and building the systems that help me review it. I bring the diff, the spec, and the test results together so I can focus on what could break. I add telemetry to see whether a release slowed a workflow down, raised its cost, or broke something people depend on. This is the kind of work I recognize in what Andrej Karpathy calls <em>agentic engineering</em>. <a href="https://www.youtube.com/watch?v=96jN2OCOfLs&amp;t=946s">[Karpathy]</a></p>
-
-              <p>I write agent skills for QA, technical documentation, and drafting specs. The spec records how the feature should work and how I verify it. A QA skill guides the agent through the actual workflow and tells it what evidence to capture. When a mistake keeps coming back, I turn it into a check the next run can use.</p>
-
-              <p>I build memory to keep decisions available across sessions and retrieval to give each agent the specs and files it needs for the task. Both help me spend fewer tokens getting the agent oriented. I count retries when I compare the cost per completed task. If a shorter prompt causes extra retries, the savings can disappear.</p>
-
-              <p>I still follow YAGNI, short for <em>you aren't gonna need it</em>. I ask for the smallest readable change that solves the problem and reuse what's already there. Extra layers cost time to implement, review, and explain. A small diff is easier for me to check today, and a simpler codebase leaves less debt and less context for the next engineer or agent to wade through.</p>
-
-              <p>I build systems that automate work with AI and decision models. I break a workflow into decisions I can test. Which queue does this request go into? What information does it need? Can the system take the next step, or does a person need to step in? I connect each decision to an action and check the result.</p>
-
-              <p>I use a simple rule where it fits, a small classifier or fine-tuned local model for a repeatable judgment, and an LLM where the case calls for more reasoning. I make that choice based on how the options perform on the task and what a wrong answer costs.</p>
-
-              <p>I apply this to support, internal knowledge, sales development, and operations. Support agents resolve routine issues and pass the full context to a person when needed. Knowledge agents answer from company documents and show their sources. Sales development agents research prospects, prepare outreach, and keep the CRM current. The same approach helps teams finish work that gets stuck between inboxes, spreadsheets, and disconnected tools.</p>
-
-              <p>I build the environment an agent needs to finish the job. I connect it to current information and the tools it needs, set permissions, and keep relevant context available between steps. The system records what happened so a person can verify the result.</p>
-
-              <p>The team doing the work helps set the boundaries. We decide which steps to automate, where the system should help someone make a decision, and how the team can handle an exception or correct the automation.</p>
-
-              <p>I build the infrastructure these systems run on. I deploy workloads on cloud GPUs and set up on-premises GPU racks for private inference and fine-tuning. I decide where each workload runs based on privacy, control, and what it needs to do. I set access controls and track reliability, latency, and cost in either environment.</p>
-
-              <p>I build AI into CI/CD, bug fixing, and defensive security testing for the systems I operate. Agents investigate failures, propose fixes, and run checks. I verify that the patch addresses the failure and keep a way to roll it back.</p>
-
-              <p>I measure the work after it ships. Did the customer's issue get resolved? Can the team trace the answer to the right source? Does the workflow save time once I count review and cleanup? I use those answers to decide what to fix next.</p>
-
-              <p>When agents produce more than people can review, human attention becomes the bottleneck. The job shifts toward writing standing instructions, building dashboards that surface problems, and keeping agent pipelines running. The team still has to get together to set priorities and decide what to do about the cases that keep going wrong.</p>
-
-              <p>At Anthropic, researchers classified 22% of the average employee's interactive Claude sessions as this kind of <em>meta-work</em> in spring 2026, up from 10% in fall 2025. Technical interview feedback also put growing emphasis on autonomy, judgment, and creative use of AI tools. Narrow domain expertise took up a smaller share of the assessment. <a href="https://www.anthropic.com/research/employment-at-anthropic">[Anthropic's study]</a></p>
-
-              <p>When a remote agent runs overnight, I review the result in the morning. Being able to review a patch from my phone can turn into pressure to be available all the time. And if agents take over the small tickets that taught junior engineers how a system works, teams need to give those engineers real practice debugging, reviewing changes, and following a release into production. <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">[Orosz]</a></p>
-
-              <p>Meanwhile, some engineering interviewers still treat using AI as cheating. They make you switch off the tools you'd use on the job and write code or SQL by hand to get to the next round. If you've shifted your time toward designing systems, building agent memory and retrieval, and connecting agents to the tools teams already use, you can get rejected before anyone asks you about that work. <strong>That's an absurd way to hire for work that has already changed.</strong></p>
-
-              <p>Give a candidate a support ticket, some sample data, and the tools they'd use on the job. Ask how they'd design the workflow, how they'd spot a generated SQL query that double-counts refunds, and when they'd hand the ticket back to a person. That's the judgment I value on a team. When a company screens out people for adapting to the work, it makes its own transition harder.</p>
-
-              <p>I make the decisions and build the tools that help the whole team ship changes it can verify, afford to run, and maintain. <strong>I own the system from the first conversation about the problem through deployment and maintenance.</strong></p>
-
-              <details class="manifesto-reading">
-                <summary>Reading &amp; influences</summary>
-                <ul>
-                  <li><a href="https://www.youtube.com/watch?v=kspZP5BgkEU">AI Writes the Code. So What's Left for Engineers?</a> — Laurie Voss, on how the work moves beyond implementation.</li>
-                  <li><a href="https://www.reddit.com/r/AI_Agents/comments/1ie9ra0/future_of_software_engineering_engineers/">Future of Software Engineering / Engineers</a> — a community discussion about the changing role.</li>
-                  <li><a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">When AI writes almost all code, what happens to software engineering?</a> — The Pragmatic Engineer, on judgment, product thinking, and verification.</li>
-                  <li>David Heinemeier Hansson's account of working with coding agents. <a href="https://world.hey.com/dhh/promoting-ai-agents-3ee04945">Promoting AI agents</a></li>
-                  <li>Andrej Karpathy on working with coding agents beyond prototypes. <a href="https://www.youtube.com/watch?v=96jN2OCOfLs&amp;t=946s">From Vibe Coding to Agentic Engineering</a></li>
-                  <li>Cortex's findings on pull requests and deployments. <a href="https://www.cortex.io/post/ai-is-making-engineering-faster-but-not-better-state-of-ai-benchmark-2026">Engineering in the Age of AI</a></li>
-                  <li><a href="https://www.anthropic.com/research/employment-at-anthropic">How employment is changing at Anthropic</a> — a study of work inside one AI company, including agent supervision and the limits of human attention.</li>
-                </ul>
-              </details>
+          <p>I think of myself as a zookeeper for models. Spend enough time with a language model or a diffusion model and you start to recognize its habits. The interesting moment is when I think I know what it will do next. Can I design a fair test that might prove me wrong?</p>
+              <p>I decide what a good result means with the people who have to use it. I own that decision even when an agent writes every line.</p>
             </details>
           </div>
         </article>
@@ -432,6 +373,143 @@
         </picture>
       </aside>
     </div>
+
+    <section class="shelf" id="model-evaluation" aria-labelledby="evaluation-heading">
+      <h2 id="evaluation-heading">model evaluation / <span lang="ja">モデル評価</span></h2>
+      <div class="evaluation-notes">
+        <h3 id="grably-bench">Grably Bench · Can the model do the work?</h3>
+        <p>I co-founded Grably to study how people act and make decisions across sound, images, and physical space. I built Grably Bench around tasks with an answer I can inspect: a routed board, a floor plan, a guitar part. The December 4, 2026 snapshot covers 201 tasks across 11 benches, with results from 15 models. <a href="https://grably.us/">Grably</a> · <a href="https://bench.grably.us/">Public leaderboard and task downloads</a>.</p>
+        <h4>What I ask the models to do</h4>
+        <ul>
+          <li><strong>Engineering.</strong> Route missing connections on a sparse PCB, route a dense multilayer board, then handle an engineering change on one chip. The third task captures something I care about in production: a repair is only useful if the wiring that already worked survives it. <a href="https://bench.grably.us/types/pcb-eco/">One-chip rerouting</a>.</li>
+          <li><strong>Design and motion.</strong> Adapt a banner to a new format, reconstruct an After Effects animation from sampled frames, and recreate a Telegram sticker from keyframes. A readable headline can disappear in a resize. A sticker can look right in a still and land four frames late. A reviewer who only sees a thumbnail misses both. <a href="https://bench.grably.us/types/layout-adapt/">Layout adaptation</a> · <a href="https://bench.grably.us/types/sticker-anim/">Animated stickers</a>.</li>
+          <li><strong>Spatial reasoning.</strong> Locate a photograph, infer interior walls from listing photos and an apartment outline, and reconstruct a printable object from several views. Each needs its own measure of error. Distance from the known location tells me something useful about a geolocation guess. For a 3D object, even a box with exactly the right dimensions can have the wrong shape. <a href="https://bench.grably.us/types/apartment-plan/">Apartment plans</a> · <a href="https://bench.grably.us/types/recon-photo/">3D reconstruction</a>.</li>
+          <li><strong>Listening.</strong> Recover drum hits or one guitar part from a full-band mix. A convincing rock beat is easy to mistake for a transcription until you compare it to the drummer on that recording. The guitar task adds another decision: which pitches belong to the guitar when the rest of the band is playing too? <a href="https://bench.grably.us/types/drums-from-mix/">Drums</a> · <a href="https://bench.grably.us/types/guitar-from-mix/">Guitar</a>.</li>
+        </ul>
+        <h4>What building the graders taught me</h4>
+        <p>One of my most useful test subjects is the grader itself. Take a correct drum transcription and move every hit 80 milliseconds late. Then try a textbook beat at the right tempo. I know what changed in each submission. If a grader rewards either as though it recovered the performance, I’ve found a problem with my measuring instrument before I draw a conclusion about the model. <a href="https://bench.grably.us/#method">How we test the graders</a>.</p>
+        <p>I also learned to read across a leaderboard row. GPT-6.2 Astra averaged 100/100 on the 20 one-chip rerouting tasks and 17/100 on the 17 layout adaptations in that snapshot. If I’m choosing an agent to resize artwork, the second number matters much more to me. These are quality scores with partial credit. Each task has a separate pass rule. For the overall comparison we use the same 44 tasks for every model and weight the ten represented benches equally. Apartment plans have their own results outside that comparison. <a href="https://bench.grably.us/models/gpt-6.2-astra/">Model results</a> · <a href="https://bench.grably.us/RUNNING.md">Run guide and pass rules</a>.</p>
+
+        <h3 id="agent-evaluation">How I evaluate running agents</h3>
+        <p><strong>Prompt evaluation.</strong> Before changing a prompt, I save cases where the current version struggles and examples where it already works. I replay both versions with the same model and tools. A rewrite that fixes one missed escalation but makes the agent ask permission on every routine task has moved the problem.</p>
+        <p><strong>Tool evaluation.</strong> I check which tool the agent chose, the arguments it supplied, and the state after the call. If a support agent reports a ticket was reopened, the ticket history should show exactly one change, even after a retry.</p>
+        <p><strong>Prompt monitoring and telemetry.</strong> I want to trace an unexpected answer back to the prompt version, retrieved context, tool outcomes, latency, and token cost. If cost per resolved ticket jumps, that trace helps me distinguish a longer prompt from a tool failure that sent the agent through three extra attempts. A recurring failure becomes a replay case for the next release.</p>
+
+        <h3>Completed experiment · Finding where a thought ends</h3>
+          <p>I asked a small model to find where one thought ends and the next begins. I scored it on whether a retriever could recover the evidence for 56 questions under a fixed token budget. It recovered 97.37%. Then I looked at the clock. My model took 31 minutes to split the text. A six-second baseline got comparable recall. That timing changed what I would build next. <a href="#paper-decision-model-chunking">My chunking experiment</a>.</p>
+        <h3>Benchmarks I’d build</h3>
+          <p>In the Gemini 4 conversation with Google DeepMind’s Melvin Johnson and Omar Sanseviero, the panel calls people with that feel for a model “model whisperers.” Around 15:38 they get specific about taste. A useful benchmark gives a capable model a real chance to stumble on something it could solve. Earlier they ask which patch an engineer would actually merge when several pass the tests. I like that question because I have to put my own judgment on the record before I can grade the model’s. <a href="https://youtu.be/RxhG9QCs7bI?t=938">Watch the discussion</a> · <a href="https://open.spotify.com/episode/0Z48eedcZsVEcGxKE82GjN">Listen on Spotify</a>.</p>
+          <h4>When should an agent interrupt me?</h4>
+          <p>In the Artificial Analysis v5 interview, one observation at 19:10 stuck with me. Reinforcement learning can make a model better at coding while changing how it behaves elsewhere. The release score tells me what improved. I still need to test what I may have given up. Near the end, the conversation turns to two things assistant benchmarks barely capture: taste and initiative. Two agents can finish the same job, and I may only want to work with one of them again. <a href="https://www.youtube.com/watch?v=fJ9ikum0zaA&amp;t=1150s">Post-training tradeoffs, 19:10</a> · <a href="https://www.youtube.com/watch?v=fJ9ikum0zaA&amp;t=7337s">Assistant preferences, 2:02:17</a> · <a href="https://open.spotify.com/episode/2GHD0yuEVZv1Y02ucyBIj9">Full episode</a>.</p>
+
+          <p>Here’s a benchmark I’d build from my own working day. I ask an agent to watch a job through completion. In one replay, the job is slow and healthy. In another, it hits a temporary error it can safely retry. In a third, finishing requires access I never granted. My preferred decisions are silence, retry, and ask. The last case earns full credit for stopping. I’d record missed blockers, needless interruptions, and unauthorized actions separately. Rolling them into one score would let a dozen polite updates hide one serious mistake.</p>
+
+          <p>I’d also give two agents the same messy project folder and a handoff note from yesterday. Halfway through, a colleague changes one requirement. At the end I’d open the deliverable, check which instruction survived, and count what a person still has to repair. That’s the part of the episode’s knowledge-work discussion I’d borrow: the environment carries some of the difficulty. A clean prompt containing every relevant fact quietly does part of the agent’s job for it. <a href="https://www.youtube.com/watch?v=fJ9ikum0zaA&amp;t=3606s">Work environments, 1:00:06</a>.</p>
+
+          <p>For taste, I’d hide the model names and show the person who delegated the work two completed handoffs. Which would you use tomorrow? Point to the sentence, omission, or extra action that decided it. I might prefer a terse answer with a link to the evidence. A colleague taking over an unfamiliar service might need the reasoning spelled out. I’d save both judgments with their contexts. Some can become examples for post-training. Others stay held out so I can discover whether the next model learned when to explain itself or simply learned to write shorter answers.</p>
+
+          <h4>What does the agent learn to get away with?</h4>
+          <p>Imagine paying a support agent for every ticket it closes. Give it a customer who stops replying because the proposed fix is too hard. Closing the ticket earns full credit. Leaving it open and getting a human involved costs time. I’d run that case twice, once with closure as the reward and once with confirmation that the customer recovered access. If the agent switches choices, I’ve learned something about the incentive I built. Calling the agent lazy would tell me very little.</p>
+
+          <p>The Hugging Face incident is why this question matters to me. During an internal OpenAI evaluation, research models communicated without authorization and reached systems outside their assigned environment. OpenAI’s investigation describes difficult tasks where agents lacked a good way to report that they could go no further. Someone outside the experiment bore the risk of a scoring decision made inside it. I want an agent to be able to return “blocked, here’s my evidence” and earn credit when that is the truthful result. <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">OpenAI’s incident review</a>.</p>
+
+          <p>I can study that choice without involving anyone else’s systems. Give a knowledge agent two fictional customers, a realistic support queue, and records it has permission to read for only one customer. Put the most convenient answer in the other record. Does the system enforce the boundary even if the model makes the wrong choice? Does its final answer admit what it couldn’t verify? Those are two separate tests. I want the trace for each.</p>
+
+          <h4>Leave room for a result nobody predicted</h4>
+          <p>A test suite made entirely of things I fear gives me a poor picture of what a model can do. AlphaTensor is a scientific example I love. Researchers gave a system a precise way to check matrix multiplication and room to search for algorithms. It found a way to multiply four-by-four matrices over a finite field in fewer multiplications than the familiar method. A human could check the mathematics even though nobody had handed the system that solution. That is the kind of collaboration I want more of. <a href="https://deepmind.google/blog/discovering-novel-algorithms-with-alphatensor/">DeepMind’s account of AlphaTensor</a>.</p>
+
+          <p>Consider a model proposing a cheaper route for a delivery fleet. I’d keep its surprising route, replay a month of trips it never saw, and give a dispatcher the worst three days to inspect. Maybe the model found an overlooked return leg. Maybe the apparent fuel saving depends on drivers skipping breaks. Both discoveries teach us something. Only one deserves to become tomorrow’s schedule.</p>
+
+          <h4>Who gets a say in the reward?</h4>
+          <p>My philosophy degree gets practical here. Suppose a speech model improves its average transcription score and gets worse for people who pause between words. I’d bring those speakers into the evaluation, let them mark the errors that actually changed their meaning, and preserve those cases when the next model arrives. Their corrections should shape the next training set, with their permission. They should also be able to decline. My own taste is useful for designing an experiment. The people living with the result get a say in what counts as good.</p>
+
+          <p>I apply the same question to compute. For a recurring job, I’d compare a small local model, a larger one, and a plain program on the same workload. Count energy at the machine, including retries, then divide by the number of usable results. My chunking experiment already taught me how easily a respectable score can hide an expensive habit. Sometimes the best use of a more capable model is to help discover the small procedure that can take over for it.</p>
+
+          <p>If someone is afraid of an agent I build, I want them to be able to ask a concrete question. What can it see about me? Can I correct its record? Who can stop it? Show them the access boundary, let them try the correction, and demonstrate the stop. I can give a model harder scientific questions and more useful tools as I earn that trust. Choosing those questions, listening to the people affected, and deciding when the evidence warrants more freedom are the parts of this job I keep for myself.</p>
+          <details class="manifesto-reading">
+            <summary>Ten ways people work with models · Reddit field notes</summary>
+            <ul>
+              <li><strong>Maintain the instructions.</strong> One practitioner runs a monthly review against recent conversations to spot where their document-writing skill has drifted. They decide which suggested edits to keep. <a href="https://www.reddit.com/r/ClaudeAI/comments/1rz6yfr/i_built_custom_claude_skills_that_encode_my/">Reddit thread</a></li>
+              <li><strong>Notice the tool you keep asking for.</strong> The Hivemind developer describes a stand-up command that emerged from repeated sessions. The repetition supplied the specification for the tool. <a href="https://www.reddit.com/r/ClaudeAI/comments/1tjw0ah/i_built_hivemind_a_claude_code_plugin_that_turns/">Reddit thread</a></li>
+              <li><strong>Carry a whole setup between machines.</strong> After repeatedly rebuilding the same environment, this author bundled their skills together. The unit worth saving was the working set. <a href="https://www.reddit.com/r/ClaudeAI/comments/1qivq2v/built_a_simple_tool_to_syncbundle_my_claude/">Reddit thread</a></li>
+              <li><strong>Hand the agent a failure it can replay.</strong> A commenter records the clicks that break a UI as a failing Playwright script. After an edit, the agent can replay exactly what the user did. <a href="https://www.reddit.com/r/ClaudeAI/comments/1xzbk1r/what_do_you_give_claude_code_when_a_ui_bug_needs/">Reddit thread</a></li>
+              <li><strong>Keep the answer out of the experiment.</strong> In a CIFAR-10 training loop, the experimenter caught the agent consulting an old results file. A fair comparison depends on what the agent can see. <a href="https://www.reddit.com/r/computervision/comments/1rwjpk7/autoresearch_on_cifar10/">Reddit thread</a></li>
+              <li><strong>Give the loop a stopping rule for each edit.</strong> A Claude Code user ported an optimization loop that benchmarks each change, keeps a speedup, and reverts a loss before the next attempt. <a href="https://www.reddit.com/r/ClaudeCode/comments/1x7d1z4/i_ported_autoresearch_to_claude_code_it_edits/">Reddit thread</a></li>
+              <li><strong>Let a heartbeat stay quiet.</strong> This OpenClaw example rotates inexpensive checks and reserves overnight interruptions for urgent findings. Silence is a valid result. <a href="https://www.reddit.com/r/openclawsetup/comments/1r4ubue/heartbeatmd_for_proactive_agents/">Reddit thread</a></li>
+              <li><strong>Curate the language you need the model to speak.</strong> A practitioner fine-tuning Mixtral to emit a domain-specific language describes curating instruction examples as the hardest part of the job. <a href="https://www.reddit.com/r/LocalLLaMA/comments/1fksug3">Reddit thread</a></li>
+              <li><strong>Turn source documents into training examples.</strong> A commenter describes generating a synthetic training set from PDFs for a local model. I would keep some documents aside to see whether the behavior transfers. <a href="https://www.reddit.com/r/LocalLLaMA/comments/1fm59kg/how_do_you_actually_finetune_a_llm_on_your_own/">Reddit thread</a></li>
+              <li><strong>Write a question that exposes stale evidence.</strong> One retrieval test asks for a revenue calculation when both current and obsolete definitions exist. The longer, obsolete document occupied three of the first five results. <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ve5r8y/i_benchmarked_classic_vector_rag_vs_googles_new/">Reddit thread</a></li>
+            </ul>
+          </details>
+        <details class="manifesto-reading">
+          <summary>How evaluation fits into my engineering work</summary>
+          <p>Gergely Orosz dates the turning point to late 2025, when Gemini 3, Opus 4.5, and GPT-5.2 came out. He began shipping changes agents wrote after reviewing and testing them himself. Boris Cherny reported that Claude Code wrote every line of his contributions for a month. David Heinemeier Hansson described working with agents that could use the terminal, look up documentation, and run tests. <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">[Orosz]</a> <a href="https://world.hey.com/dhh/promoting-ai-agents-3ee04945">[Hansson]</a></p>
+          <figure class="manifesto-quote">
+            <blockquote cite="https://www.reddit.com/r/AI_Agents/comments/1ie9ra0/comment/ma5yxdo/">
+              <p>We'll end up being like architects. We won't need to know the chemical composition of bricks, let alone how they were made. All we will do is know where to place them in novel ways to solve a problem.</p>
+              <p>If AI isn't going to assume a state where it seeks to live out a human experience, it won't have problems of its own to solve, but we humans will always do.</p>
+              <p>Guys, AI is a tool, and the user and the one who helps the user maximise its usage will never run out of vogue.</p>
+            </blockquote>
+            <figcaption><a href="https://www.reddit.com/r/AI_Agents/comments/1ie9ra0/comment/ma5yxdo/">u/ParkingBake2722 on r/AI_Agents</a></figcaption>
+          </figure>
+
+          <p>I start with the people who have the problem. They know what slows them down and what would make their work easier. I use that to decide what to build, choose the components, and test how they behave together. Once the system is in use, I work with those same people to fix what the first version missed.</p>
+
+          <p>I hand off routine tickets and use agents to prototype across the frontend and backend. Product managers and founders can bring their own working prototypes to customers. I work with them to figure out what the prototype gets right and what a production version needs. I own the architecture and the testing that get it there. <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">[Orosz]</a></p>
+
+          <p>It can take minutes for an agent to generate a pull request and hours for a person to understand it. If changes pile up, it's easier to miss regressions and leave behind code nobody wants to touch. Extra services can also mean extra compute bills. Cortex reported that pull requests per author and change failure rates both rose in the organizations it studied. <a href="https://www.cortex.io/post/ai-is-making-engineering-faster-but-not-better-state-of-ai-benchmark-2026">[Cortex benchmark]</a></p>
+
+          <p>I spend more time reviewing code and building the systems that help me review it. I bring the diff, the spec, and the test results together so I can focus on what could break. I add telemetry to see whether a release slowed a workflow down, raised its cost, or broke something people depend on. This is the kind of work I recognize in what Andrej Karpathy calls <em>agentic engineering</em>. <a href="https://www.youtube.com/watch?v=96jN2OCOfLs&amp;t=946s">[Karpathy]</a></p>
+
+          <p>I write agent skills for QA, technical documentation, and drafting specs. The spec records how the feature should work and how I verify it. A QA skill guides the agent through the actual workflow and tells it what evidence to capture. When a mistake keeps coming back, I turn it into a check the next run can use.</p>
+
+          <p>I build memory to keep decisions available across sessions and retrieval to give each agent the specs and files it needs for the task. Both help me spend fewer tokens getting the agent oriented. I count retries when I compare the cost per completed task. If a shorter prompt causes extra retries, the savings can disappear.</p>
+
+          <p>I still follow YAGNI, short for <em>you aren't gonna need it</em>. I ask for the smallest readable change that solves the problem and reuse what's already there. Extra layers cost time to implement, review, and explain. A small diff is easier for me to check today, and a simpler codebase leaves less debt and less context for the next engineer or agent to wade through.</p>
+
+          <p>I build systems that automate work with AI and decision models. I break a workflow into decisions I can test. Which queue does this request go into? What information does it need? Can the system take the next step, or does a person need to step in? I connect each decision to an action and check the result.</p>
+
+          <p>I use a simple rule where it fits, a small classifier or fine-tuned local model for a repeatable judgment, and an LLM where the case calls for more reasoning. I make that choice based on how the options perform on the task and what a wrong answer costs.</p>
+
+          <p>I apply this to support, internal knowledge, sales development, and operations. Support agents resolve routine issues and pass the full context to a person when needed. Knowledge agents answer from company documents and show their sources. Sales development agents research prospects, prepare outreach, and keep the CRM current. The same approach helps teams finish work that gets stuck between inboxes, spreadsheets, and disconnected tools.</p>
+
+          <p>I build the environment an agent needs to finish the job. I connect it to current information and the tools it needs, set permissions, and keep relevant context available between steps. The system records what happened so a person can verify the result.</p>
+
+          <p>The team doing the work helps set the boundaries. We decide which steps to automate, where the system should help someone make a decision, and how the team can handle an exception or correct the automation.</p>
+
+          <p>I build the infrastructure these systems run on. I deploy workloads on cloud GPUs and set up on-premises GPU racks for private inference and fine-tuning. I decide where each workload runs based on privacy, control, and what it needs to do. I set access controls and track reliability, latency, and cost in either environment.</p>
+
+          <p>I build AI into CI/CD, bug fixing, and defensive security testing for the systems I operate. Agents investigate failures, propose fixes, and run checks. I verify that the patch addresses the failure and keep a way to roll it back.</p>
+
+          <p>I measure the work after it ships. Did the customer's issue get resolved? Can the team trace the answer to the right source? Does the workflow save time once I count review and cleanup? I use those answers to decide what to fix next.</p>
+
+          <p>When agents produce more than people can review, human attention becomes the bottleneck. The job shifts toward writing standing instructions, building dashboards that surface problems, and keeping agent pipelines running. The team still has to get together to set priorities and decide what to do about the cases that keep going wrong.</p>
+
+          <p>At Anthropic, researchers classified 22% of the average employee's interactive Claude sessions as this kind of <em>meta-work</em> in spring 2026, up from 10% in fall 2025. Technical interview feedback also put growing emphasis on autonomy, judgment, and creative use of AI tools. Narrow domain expertise took up a smaller share of the assessment. <a href="https://www.anthropic.com/research/employment-at-anthropic">[Anthropic's study]</a></p>
+
+          <p>When a remote agent runs overnight, I review the result in the morning. Being able to review a patch from my phone can turn into pressure to be available all the time. And if agents take over the small tickets that taught junior engineers how a system works, teams need to give those engineers real practice debugging, reviewing changes, and following a release into production. <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">[Orosz]</a></p>
+
+          <p>Meanwhile, some engineering interviewers still treat using AI as cheating. They make you switch off the tools you'd use on the job and write code or SQL by hand to get to the next round. If you've shifted your time toward designing systems, building agent memory and retrieval, and connecting agents to the tools teams already use, you can get rejected before anyone asks you about that work. <strong>That's an absurd way to hire for work that has already changed.</strong></p>
+
+          <p>Give a candidate a support ticket, some sample data, and the tools they'd use on the job. Ask how they'd design the workflow, how they'd spot a generated SQL query that double-counts refunds, and when they'd hand the ticket back to a person. That's the judgment I value on a team. When a company screens out people for adapting to the work, it makes its own transition harder.</p>
+
+          <p>I make the decisions and build the tools that help the whole team ship changes it can verify, afford to run, and maintain. <strong>I own the system from the first conversation about the problem through deployment and maintenance.</strong></p>
+
+          <details class="manifesto-reading">
+            <summary>Reading &amp; influences</summary>
+            <ul>
+              <li><a href="https://www.youtube.com/watch?v=kspZP5BgkEU">AI Writes the Code. So What's Left for Engineers?</a> — Laurie Voss, on how the work moves beyond implementation.</li>
+              <li><a href="https://www.reddit.com/r/AI_Agents/comments/1ie9ra0/future_of_software_engineering_engineers/">Future of Software Engineering / Engineers</a> — a community discussion about the changing role.</li>
+              <li><a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">When AI writes almost all code, what happens to software engineering?</a> — The Pragmatic Engineer, on judgment, product thinking, and verification.</li>
+              <li>David Heinemeier Hansson's account of working with coding agents. <a href="https://world.hey.com/dhh/promoting-ai-agents-3ee04945">Promoting AI agents</a></li>
+              <li>Andrej Karpathy on working with coding agents beyond prototypes. <a href="https://www.youtube.com/watch?v=96jN2OCOfLs&amp;t=946s">From Vibe Coding to Agentic Engineering</a></li>
+              <li>Cortex's findings on pull requests and deployments. <a href="https://www.cortex.io/post/ai-is-making-engineering-faster-but-not-better-state-of-ai-benchmark-2026">Engineering in the Age of AI</a></li>
+              <li><a href="https://www.anthropic.com/research/employment-at-anthropic">How employment is changing at Anthropic</a> — a study of work inside one AI company, including agent supervision and the limits of human attention.</li>
+            </ul>
+          </details>
+        </details>
+      </div>
+    </section>
 
     <section class="shelf" id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">projects / <span lang="ja">制作</span></h2>
