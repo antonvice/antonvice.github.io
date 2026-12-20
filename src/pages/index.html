@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Anton Vice’s profile, AI engineering projects, research papers, and résumés.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <title>Anton Vice · The AI Whisperer</title>
     <script>
       // Astro serves public/ at the site root. A directly opened source file lives two levels below it.
@@ -77,18 +78,7 @@
         --packet: transparent 65%, #71ffcf 80%, white 80% 84%, transparent 84%;
       }
       .pixel-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
-      hr {
-        position: relative; overflow: visible; height: 6px; width: 90%; border: 0; margin: 19px auto;
-        background: linear-gradient(90deg, var(--signal)) 0 0 / 216px 100%;
-        box-shadow: -6px 0 #ff72ac, 6px 0 #76ffdf;
-      }
-      hr::before, hr::after {
-        content: ""; position: absolute; top: 0; left: 0; width: 6px; height: 6px;
-        background: white; color: #ffe576;
-        box-shadow: 0 -5px currentColor, 0 5px currentColor, 5px 0 currentColor, -5px 0 currentColor,
-          -12px 0 0 -1px white, -19px 0 0 -1px currentColor, -25px 0 0 -2px white;
-      }
-      hr::after { left: calc(100% - 6px); color: #8effef; transform: scaleX(-1); }
+      hr { height: 2px; width: 90%; border: 0; margin: 21px auto; background: linear-gradient(90deg, transparent, #65ffb1 20%, #d1ffdc, #65ffb1 80%, transparent); }
       .profile-copy, #manifesto, .shelf, .ad, h2 { position: relative; }
       :is(.profile-copy, #manifesto, .shelf, .ad, h2)::after {
         content: ""; position: absolute; inset: -2px; pointer-events: none;
@@ -99,7 +89,7 @@
           linear-gradient(0deg, var(--signal)) 0 0 / 2px 216px repeat-y;
       }
       :is(.profile-copy, #manifesto, .shelf)::after {
-        --signal: #ff72ac, #ffc06c 16%, #ffef79 28%, white 28% 33%, #17483c 33% 36%, #7affac 36% 39%, #17483c 39% 42%, #7affac 42%, #52edff, #aa90ff, #ff72ac;
+        --signal: var(--frame, #ff72ac, #ffc06c 16%, #ffef79 28%, white 28% 33%, #17483c 33% 36%, #7affac 36% 39%, #17483c 39% 42%, #7affac 42%, #52edff, #aa90ff, #ff72ac);
         inset: -3px;
         background-size: 216px 3px, 216px 3px, 3px 216px, 3px 216px;
       }
@@ -222,21 +212,17 @@
         #evaluation-heading .pixel-strip { display: none; }
       }
       @media (prefers-reduced-motion: no-preference) {
-        .studies, .manifesto-reading, .repo-list li {
+        .studies, .manifesto-reading {
           border-color: transparent;
           background: repeating-linear-gradient(90deg, #71ffd3 0 2px, transparent 2px 6px, #ffcf7d 6px 8px, transparent 8px 12px) 0 0 / 12px 1px repeat-x;
           animation: dots 1.2s steps(6) infinite;
         }
         @keyframes dots { to { background-position-x: 12px; } }
-        hr { animation: spectrum 3s linear infinite; }
-        hr::before, hr::after { animation: shuttle 4s linear infinite; }
-        hr::after { animation-direction: reverse; }
-        @keyframes shuttle { from { left: 0; } to { left: calc(100% - 6px); } }
         [data-prev]::before, [data-next]::after, .manifesto-body > summary::after {
           animation: nudge .9s steps(3) infinite alternate, spectrum 9s linear infinite;
         }
         @keyframes nudge { to { translate: var(--step, 4px) 0; } }
-        .manifesto-copy h3, .entry h3 a, .evaluation-notes h3 {
+        .manifesto-copy h3, .evaluation-notes h3 {
           background: linear-gradient(100deg, #ffe792 34%, #fff 46%, #85ffde 52%, #ffe792 66%) 0 0 / 300% 100%;
           background-clip: text; color: transparent; animation: glint 6s linear infinite;
         }
@@ -261,6 +247,45 @@
         @keyframes packets { to { background-position: center 88px, center; } }
         .star { display: inline-block; animation: twinkle 2s steps(4) infinite alternate; }
         @keyframes twinkle { to { color: #ff89d6; transform: scale(.65) rotate(90deg); } }
+      }
+      .shelf {
+        isolation: isolate; background: #000903; border-color: #167344;
+        color: #c1eace; font: 14px/1.55 "Courier New", monospace;
+        text-shadow: 0 1px 3px #000, 0 0 5px #000;
+        --frame: #0a502b, #28ed75, #d8ffe1, #33ef78, #0a502b;
+      }
+
+      .code-rain {
+        position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1;
+        pointer-events: none; filter: blur(.55px);
+        mask-image: linear-gradient(#000e, #000a 48px, #0004 92px, #0003 90%, #0006);
+      }
+      .shelf h2 {
+        padding: 10px 14px; border: 0; border-bottom: 1px solid #3ec773;
+        background: linear-gradient(90deg, #001b0bf5, #00321499 45%, #003b141a);
+        color: #a1ffbd; font: bold 19px/1.4 "Courier New", monospace;
+        text-transform: uppercase; letter-spacing: .06em; text-shadow: 0 0 8px #00ce52;
+      }
+      .shelf h2::before { content: "> "; color: #40ff83; }
+      .shelf h2::after { display: none; }
+      .shelf [data-prev]::before, .shelf [data-next]::after { --signal: var(--frame); }
+      .shelf :is(.repo-heading, .shelf-bar) { background-color: #00230eda; color: #9bdeb0; }
+      .shelf :is(a, button, dt) { color: #60ff96; text-underline-offset: 3px; }
+      .shelf :is(a, button):is(:hover, :focus-visible) { color: white; text-shadow: 0 0 8px #00ff64; }
+      .shelf select { background: #001408; color: #c1ffd1; border-color: #269555; }
+      .repo-list { scrollbar-color: #27ae60 #001307; }
+      .repo-list li { padding-block: 12px; border-top: 1px dashed #1a6037; }
+      .repo-list li:is(:hover, :focus-within) { background: #00481f99; box-shadow: inset 3px 0 #58ff8f; }
+      .repo-list a, .entry strong { font-size: 16px; }
+      .entry { overflow-wrap: anywhere; }
+      .entry header { padding-left: 14px; border-left: 2px solid #30e97a; }
+      .entry h3 { font-weight: bold; width: fit-content; max-width: 100%; }
+      .entry h3 a { color: #90ffaf; text-shadow: 0 0 9px #008935; }
+      .entry small { color: #96d6aa; font-size: 13px; }
+      .field-notes dt::before { content: "// "; color: #35bc69; }
+      @media (prefers-reduced-motion: no-preference) {
+        .entry:not([hidden]) h3 { animation: type-title .55s steps(12); }
+        @keyframes type-title { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
       }
     </style>
     <script defer src="pixel-banner.js"></script>
@@ -716,21 +741,29 @@
       });
 
       const rails = Array.from(document.querySelectorAll(".ads"));
-      const originals = rails.flatMap(rail => Array.from(rail.children));
-      const decks = rails.map(rail => {
-        for (const ad of originals) {
-          if (ad.parentElement !== rail) rail.append(ad.cloneNode(true));
-        }
-        return Array.from(rail.children);
-      });
+      const ads = Array.from(document.querySelectorAll(".ad img"), img => ({
+        src: img.getAttribute("src"),
+        still: img.previousElementSibling.getAttribute("srcset"),
+        alt: img.alt,
+      }));
+      const decks = rails.map(() => ads.slice());
 
       function fitAds() {
         rails.forEach((rail, side) => {
-          const banner = rail.querySelector(".ad:not([hidden])");
+          const banner = rail.firstElementChild;
           const height = banner.getBoundingClientRect().height;
           const gap = parseFloat(getComputedStyle(rail).rowGap);
-          const slots = Math.min(20, Math.floor((rail.clientHeight + gap) / (height + gap)));
-          decks[side].forEach((ad, rank) => { ad.hidden = rank >= Math.max(1, slots); });
+          const slots = Math.max(1, Math.min(20, Math.floor((rail.clientHeight + gap) / (height + gap))));
+          while (rail.childElementCount > slots) rail.lastElementChild.remove();
+          while (rail.childElementCount < slots) rail.append(banner.cloneNode(true));
+          Array.from(rail.children).forEach((slot, rank) => {
+            const ad = decks[side][rank];
+            const image = slot.querySelector("img");
+            if (image.getAttribute("src") === ad.src) return;
+            slot.querySelector("source").srcset = ad.still;
+            image.src = ad.src;
+            image.alt = ad.alt;
+          });
         });
       }
 
@@ -740,7 +773,6 @@
             const j = Math.floor(Math.random() * (i + 1));
             [deck[i], deck[j]] = [deck[j], deck[i]];
           }
-          deck.forEach((ad, rank) => { ad.style.order = rank; });
         }
         fitAds();
       }

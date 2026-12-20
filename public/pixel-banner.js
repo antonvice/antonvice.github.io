@@ -167,7 +167,7 @@
     }
   }
 
-  const strips = Array.from(document.querySelectorAll('h2'), heading =>
+  const strips = Array.from(document.querySelectorAll('h2:not(.shelf h2)'), heading =>
     canvas(heading, 'pixel-strip', 66, 11))
   function drawStrip(ctx, t, index) {
     ctx.clearRect(0, 0, 66, 11)
@@ -180,6 +180,35 @@
     }
   }
 
+  const rain = Array.from(document.querySelectorAll('.shelf'), section =>
+    canvas(section, 'code-rain', 1, 1))
+  const symbols = '0123456789アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ'
+  function drawRain(ctx, t) {
+    const { clientWidth: width, clientHeight: height } = ctx.canvas
+    if (ctx.canvas.width !== width || ctx.canvas.height !== height) {
+      ctx.canvas.width = width
+      ctx.canvas.height = height
+    }
+    ctx.clearRect(0, 0, width, height)
+    ctx.font = 'bold 13px monospace'
+    const rows = Math.ceil(height / 16)
+    for (let col = 0; col * 15 < width; col++) {
+      const seed = col * 173 + col * col * 37
+      const speed = 3 + seed % 7
+      const head = Math.floor(t * speed + seed / 11)
+      const period = 21 + seed % 13
+      for (let row = 0; row <= rows; row++) {
+        const age = ((head - row) % period + period) % period
+        if (age >= 17) continue
+        ctx.globalAlpha = (1 - age / 17) * (col % 3 ? .85 : .48)
+        ctx.fillStyle = age === 0 ? '#d9ffe4' : '#23ff66'
+        const symbol = (seed + row * 71 + Math.floor((head - age) / period)) % symbols.length
+        ctx.fillText(symbols[symbol], col * 15, row * 16 + 12)
+      }
+    }
+    ctx.globalAlpha = 1
+  }
+
   const visible = new Set()
   let frame
   let last = -100
@@ -187,6 +216,11 @@
     if (now - last >= 48 || motion.matches) {
       const t = motion.matches ? 4 : now / 1000
       drawSky(t)
+      if (last < 0 || Math.floor(now / 100) !== Math.floor(last / 100)) {
+        rain.forEach((ctx, index) => {
+          if (visible.has(ctx.canvas)) drawRain(ctx, t + index * 17)
+        })
+      }
       if (visible.has(banner.canvas)) drawBanner(t)
       strips.forEach((ctx, i) => {
         if (visible.has(ctx.canvas)) drawStrip(ctx, t, i)
@@ -207,7 +241,9 @@
     }
     refresh()
   })
-  for (const ctx of [banner, ...strips]) observer.observe(ctx.canvas)
+  for (const ctx of [banner, ...strips, ...rain]) observer.observe(ctx.canvas)
+  const sizeObserver = new ResizeObserver(refresh)
+  for (const ctx of rain) sizeObserver.observe(ctx.canvas)
   motion.addEventListener('change', refresh)
   compact.addEventListener('change', refresh)
   window.addEventListener('resize', refresh)
