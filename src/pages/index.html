@@ -72,7 +72,43 @@
       a:visited { color: #e6d88d; }
       a:hover { color: #fff59c; }
       :focus-visible { outline: 2px dotted currentColor; outline-offset: 3px; }
-      hr { height: 8px; width: 90%; border: 2px ridge #bcc9b1; margin: 18px auto; background: linear-gradient(90deg, #ff546e, #ffdc4f, #a3f267, #40e6b9, #9e8eff, #ff71d7); }
+      :root {
+        --signal: #ff72ac, #ffb768, #ffef79, #7affac, #52edff, #aa90ff, #ff72ac;
+        --packet: transparent 65%, #71ffcf 80%, white 80% 84%, transparent 84%;
+      }
+      .pixel-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
+      hr {
+        position: relative; overflow: visible; height: 6px; width: 90%; border: 0; margin: 19px auto;
+        background: linear-gradient(90deg, var(--signal)) 0 0 / 216px 100%;
+        box-shadow: -6px 0 #ff72ac, 6px 0 #76ffdf;
+      }
+      hr::before, hr::after {
+        content: ""; position: absolute; top: 0; left: 0; width: 6px; height: 6px;
+        background: white; color: #ffe576;
+        box-shadow: 0 -5px currentColor, 0 5px currentColor, 5px 0 currentColor, -5px 0 currentColor,
+          -12px 0 0 -1px white, -19px 0 0 -1px currentColor, -25px 0 0 -2px white;
+      }
+      hr::after { left: calc(100% - 6px); color: #8effef; transform: scaleX(-1); }
+      .profile-copy, #manifesto, .shelf, .ad, h2 { position: relative; }
+      :is(.profile-copy, #manifesto, .shelf, .ad, h2)::after {
+        content: ""; position: absolute; inset: -2px; pointer-events: none;
+        background:
+          linear-gradient(90deg, var(--signal)) 0 0 / 216px 2px repeat-x,
+          linear-gradient(270deg, var(--signal)) 0 100% / 216px 2px repeat-x,
+          linear-gradient(180deg, var(--signal)) 100% 0 / 2px 216px repeat-y,
+          linear-gradient(0deg, var(--signal)) 0 0 / 2px 216px repeat-y;
+      }
+      :is(.profile-copy, #manifesto, .shelf)::after {
+        --signal: #ff72ac, #ffc06c 16%, #ffef79 28%, white 28% 33%, #17483c 33% 36%, #7affac 36% 39%, #17483c 39% 42%, #7affac 42%, #52edff, #aa90ff, #ff72ac;
+        inset: -3px;
+        background-size: 216px 3px, 216px 3px, 3px 216px, 3px 216px;
+      }
+      :is(.ad, h2)::after { --signal: var(--packet); }
+      .ads {
+        background:
+          linear-gradient(180deg, var(--packet)) center 0 / 3px 88px repeat-y,
+          repeating-linear-gradient(#6adfbe 0 2px, transparent 2px 6px) center / 1px 100% no-repeat;
+      }
       .page { display: grid; grid-template-columns: minmax(110px, 18.2%) minmax(0, 1fr) minmax(110px, 18.2%); gap: 18px; align-items: start; }
       .intro-column { grid-column: 2; grid-row: 1; min-width: 0; }
       .profile-copy { padding: clamp(14px, 2.5vw, 24px); border: 3px ridge #69a58b; background: #020b07; }
@@ -116,6 +152,15 @@
       .shelf-bar { display: flex; align-items: center; gap: 6px 12px; padding: 7px 13px; background: #0b2319; border-bottom: 1px solid #37624f; }
       .shelf-bar select { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 3px 5px; color: #f1edcd; background: #03130c; border: 1px solid #537663; border-radius: 0; font: inherit; }
       .shelf-bar button { flex: none; padding: 4px 2px; border: 0; background: none; color: #83ffcf; font: inherit; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+      .shelf-bar button { display: inline-flex; align-items: center; gap: 6px; }
+      [data-prev]::before, [data-next]::after, .manifesto-body > summary::after {
+        content: ""; display: inline-block; width: 12px; height: 12px;
+        background: linear-gradient(90deg, var(--signal)) 0 0 / 36px 100%;
+        clip-path: polygon(0 0,25% 0,25% 17%,50% 17%,50% 33%,75% 33%,75% 67%,50% 67%,50% 83%,25% 83%,25% 100%,0 100%,0 67%,25% 67%,25% 33%,0 33%);
+      }
+      [data-prev]::before { scale: -1 1; --step: -4px; }
+      .manifesto-body > summary::after { margin-left: 8px; rotate: 90deg; }
+      .manifesto-body[open] > summary::after { rotate: -90deg; }
       .shelf-bar button:hover { color: #fff59c; }
       .shelf-count { margin-left: auto; color: #c9d9b8; font: 13px/1.5 "Courier New", monospace; white-space: nowrap; }
       .entry { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(18px, 3vw, 32px); padding: clamp(14px, 2.5vw, 25px); }
@@ -149,7 +194,7 @@
         .shelf { max-width: 600px; margin-inline: auto; }
         .page { grid-template-columns: 13% minmax(0, 1fr) 13%; gap: 8px; }
         .entry { grid-template-columns: minmax(0, 1fr); gap: 15px; }
-        .shelf-bar select { max-width: 65%; }
+        .shelf-bar select { min-width: 0; max-width: calc(100% - 142px); }
         .shelf-bar { gap: 4px 8px; }
       }
       @media (max-width: 600px) {
@@ -167,7 +212,56 @@
         .role-visual { display: none; }
         .role-description { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
       }
+      .pixel-banner { display: block; width: 100%; image-rendering: pixelated; }
+      .pixel-banner + .word-art { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      .pixel-strip { float: right; width: min(28%, 132px); height: 22px; image-rendering: pixelated; }
+      @media (max-width: 600px) {
+        .pixel-strip { width: 46px; }
+        #evaluation-heading .pixel-strip { display: none; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .studies, .manifesto-reading, .repo-list li {
+          border-color: transparent;
+          background: repeating-linear-gradient(90deg, #71ffd3 0 2px, transparent 2px 6px, #ffcf7d 6px 8px, transparent 8px 12px) 0 0 / 12px 1px repeat-x;
+          animation: dots 1.2s steps(6) infinite;
+        }
+        @keyframes dots { to { background-position-x: 12px; } }
+        hr { animation: spectrum 3s linear infinite; }
+        hr::before, hr::after { animation: shuttle 4s linear infinite; }
+        hr::after { animation-direction: reverse; }
+        @keyframes shuttle { from { left: 0; } to { left: calc(100% - 6px); } }
+        [data-prev]::before, [data-next]::after, .manifesto-body > summary::after {
+          animation: nudge .9s steps(3) infinite alternate, spectrum 9s linear infinite;
+        }
+        @keyframes nudge { to { translate: var(--step, 4px) 0; } }
+        .manifesto-copy h3, .entry h3 a, .evaluation-notes h3 {
+          background: linear-gradient(100deg, #ffe792 34%, #fff 46%, #85ffde 52%, #ffe792 66%) 0 0 / 300% 100%;
+          background-clip: text; color: transparent; animation: glint 6s linear infinite;
+        }
+        @keyframes glint { from { background-position-x: 100%; } 50%, to { background-position-x: 0; } }
+        .shelf-bar, .repo-heading, .role-visual {
+          background-image: linear-gradient(90deg, var(--packet));
+          background-size: 144px 2px; background-position: 0 100%; background-repeat: repeat-x;
+          animation: scan 2s linear infinite;
+        }
+        @keyframes scan { to { background-position-x: 144px; } }
+        .entry:not([hidden]), details[open] > p:first-of-type { animation: reveal .25s steps(5); }
+        @keyframes reveal { from { opacity: .35; transform: translateY(5px); } }
+        :is(nav, footer, .repo-list) a:is(:hover, :focus-visible) {
+          background: linear-gradient(90deg, var(--signal)) 0 100% / 216px 2px repeat-x;
+          text-decoration: none; animation: spectrum 2s linear infinite;
+        }
+        @keyframes spectrum { to { background-position-x: 216px; } }
+        :is(.profile-copy, #manifesto, .shelf, .ad, h2)::after { animation: circuit 4s linear infinite; }
+        @keyframes circuit { to { background-position: 216px 0, -216px 100%, 100% 216px, 0 -216px; } }
+        .ads { animation: packets 1.6s linear infinite; }
+        .ads-right { animation-direction: reverse; }
+        @keyframes packets { to { background-position: center 88px, center; } }
+        .star { display: inline-block; animation: twinkle 2s steps(4) infinite alternate; }
+        @keyframes twinkle { to { color: #ff89d6; transform: scale(.65) rotate(90deg); } }
+      }
     </style>
+    <script defer src="pixel-banner.js"></script>
   </head>
   <body>
     <header class="site-header" id="top">
@@ -233,15 +327,28 @@
         <article id="manifesto" aria-labelledby="manifesto-heading">
           <h2 id="manifesto-heading">manifesto / <span lang="ja">宣言</span></h2>
           <div class="manifesto-copy">
-            <h3>What am I if AI writes the code?</h3>
+            <h3>AI is writing the code. What now for engineers?</h3>
 
-            <p>I’m a software engineer and a data scientist. My agents already write most of my code. For the kind of engineering I do, <strong>taming the agent is the job.</strong> I put it somewhere I can watch it make choices. I change what it knows, what it can do, or what earns it a good score, and see which choices change. On Medium I signed my work “Anton [The AI Whisperer] Vice.” This is what I mean by that name.</p>
+            <p>I used to answer “What do you do?” with “I write software.” I’m a software engineer and a data scientist, and these days my agents write most of my code. So what the hell do I do all day?</p>
 
-            <p>At Grably I put that judgment into practice. Give two agents the same song and ask each to pick out the drummer. Now I have something I can listen to, measure, and get wrong myself. <a href="#grably-bench">The benchmarks I built at Grably →</a></p>
+            <p>At Grably, I can give a model a song and get back a perfectly good drum beat. There’s a small problem. <strong>It’s a different beat.</strong> I asked it to tell me what the drummer played. Somebody has to hear the difference, explain why it matters, and figure out how to catch it across a thousand songs. That’s the part of engineering I call being an <strong>AI Whisperer</strong>. <a href="#grably-bench">See what I built at Grably →</a></p>
             <details class="manifesto-body">
               <summary><span class="expand-label">Expand manifesto</span><span class="collapse-label">Collapse manifesto</span></summary>
-          <p>I think of myself as a zookeeper for models. Spend enough time with a language model or a diffusion model and you start to recognize its habits. The interesting moment is when I think I know what it will do next. Can I design a fair test that might prove me wrong?</p>
-              <p>I decide what a good result means with the people who have to use it. I own that decision even when an agent writes every line.</p>
+              <p>I like the <a href="https://www.reddit.com/r/AI_Agents/comments/1ie9ra0/comment/ma5yxdo/">architect analogy</a>. You can design a house without knowing the chemistry of a brick. My one objection is that I’ve never had a brick quietly improvise a drum solo.</p>
+
+              <p>Take a support ticket. “I’ve been charged twice.” Give an agent access to the payment history and it can write the SQL, find two charges and issue a refund. Now say the payment processor accepted the refund, but the connection dropped before the agent got the receipt. What should it do when it wakes up?</p>
+
+              <p>That’s my favorite engineering interview. Use whatever tools you like. Show me how you’d find out whether the money moved. Then show me what happens when two copies of your agent pick up the same ticket. I learn a lot more from that conversation than I do watching somebody write a join from memory.</p>
+
+              <p><a href="https://www.youtube.com/watch?v=kspZP5BgkEU">Laurie Voss</a> makes a distinction I use when I delegate work. How cheap is it to check the answer? I can replay that dropped connection a hundred times in a test. Deciding how long a customer should wait while we sort it out takes a conversation with the people answering those tickets. I’d bring them in before I wrote the spec. That overlap between product and engineering is where I recognize my own work in <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">Gergely Orosz’s account</a>.</p>
+
+              <p>Now imagine I have twenty agents opening pull requests. I still have one afternoon. <a href="https://www.anthropic.com/research/employment-at-anthropic">Anthropic calls some of this work <em>meta-work</em></a>. I spend an hour teaching the review system to catch a mistake I’m tired of catching myself. That buys me time to sit with a support rep who asks, “What if we already refunded the shipping and now they’re returning the whole order?”</p>
+
+              <p>That’s where taste gets interesting. The <a href="https://youtu.be/RxhG9QCs7bI?t=938">Gemini team</a> asks which of several passing patches you’d merge. The <a href="https://www.youtube.com/watch?v=fJ9ikum0zaA&amp;t=7337s">Artificial Analysis conversation</a> made me ask the same question about initiative. Which agent would I trust to work another shift? I’d pick the one that quietly reconciles the payment when it has the evidence and wakes me up when it can’t tell where the money went.</p>
+
+              <p>I think of myself as a zookeeper for models. I get to know their habits. I’m especially interested in the day one surprises me and turns out to be right. If my test says every second refund is a failure, I’ve just penalized the agent for giving somebody the rest of their money back.</p>
+
+              <p><strong>Who gets to tell me my test is wrong?</strong> That’s the question my philosophy degree keeps bringing me back to. The customer ought to have a say. They’re the one checking their bank balance. <a href="#model-evaluation">How I evaluate models and agents →</a></p>
             </details>
           </div>
         </article>
