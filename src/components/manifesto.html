@@ -1,0 +1,28 @@
+<article id="manifesto" aria-labelledby="manifesto-heading">
+  <h2 id="manifesto-heading">manifesto / <span lang="ja">宣言</span></h2>
+  <div class="manifesto-copy">
+    <h3>AI is writing the code. What now for engineers?</h3>
+
+    <p>I used to answer “What do you do?” with “I write software.” I’m a software engineer and a data scientist, and these days my agents write most of my code. So what the hell do I do all day?</p>
+
+    <p>At Grably, I can give a model a song and get back a perfectly good drum beat. There’s a small problem. <strong>It’s a different beat.</strong> I asked it to tell me what the drummer played. Somebody has to hear the difference, explain why it matters, and figure out how to catch it across a thousand songs. That’s the part of engineering I call being an <strong>AI Whisperer</strong>. <a href="#grably-bench">See what I built at Grably →</a></p>
+    <details class="manifesto-body">
+      <summary><span class="expand-label">Expand manifesto</span><span class="collapse-label">Collapse manifesto</span></summary>
+      <p>I like the <a href="https://www.reddit.com/r/AI_Agents/comments/1ie9ra0/comment/ma5yxdo/">architect analogy</a>. You can design a house without knowing the chemistry of a brick. My one objection is that I’ve never had a brick quietly improvise a drum solo.</p>
+
+      <p>Take a support ticket. “I’ve been charged twice.” Give an agent access to the payment history and it can write the SQL, find two charges and issue a refund. Now say the payment processor accepted the refund, but the connection dropped before the agent got the receipt. What should it do when it wakes up?</p>
+
+      <p>That’s my favorite engineering interview. Use whatever tools you like. Show me how you’d find out whether the money moved. Then show me what happens when two copies of your agent pick up the same ticket. I learn a lot more from that conversation than I do watching somebody write a join from memory.</p>
+
+      <p><a href="https://www.youtube.com/watch?v=kspZP5BgkEU">Laurie Voss</a> makes a distinction I use when I delegate work. How cheap is it to check the answer? I can replay that dropped connection a hundred times in a test. Deciding how long a customer should wait while we sort it out takes a conversation with the people answering those tickets. I’d bring them in before I wrote the spec. That overlap between product and engineering is where I recognize my own work in <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">Gergely Orosz’s account</a>.</p>
+
+      <p>Now imagine I have twenty agents opening pull requests. I still have one afternoon. <a href="https://www.anthropic.com/research/employment-at-anthropic">Anthropic calls some of this work <em>meta-work</em></a>. I spend an hour teaching the review system to catch a mistake I’m tired of catching myself. That buys me time to sit with a support rep who asks, “What if we already refunded the shipping and now they’re returning the whole order?”</p>
+
+      <p>That’s where taste gets interesting. The <a href="https://youtu.be/RxhG9QCs7bI?t=938">Gemini team</a> asks which of several passing patches you’d merge. The <a href="https://www.youtube.com/watch?v=fJ9ikum0zaA&amp;t=7337s">Artificial Analysis conversation</a> made me ask the same question about initiative. Which agent would I trust to work another shift? I’d pick the one that quietly reconciles the payment when it has the evidence and wakes me up when it can’t tell where the money went.</p>
+
+      <p>I think of myself as a zookeeper for models. I get to know their habits. I’m especially interested in the day one surprises me and turns out to be right. If my test says every second refund is a failure, I’ve just penalized the agent for giving somebody the rest of their money back.</p>
+
+      <p><strong>Who gets to tell me my test is wrong?</strong> That’s the question my philosophy degree keeps bringing me back to. The customer ought to have a say. They’re the one checking their bank balance. <a href="#model-evaluation">How I evaluate models and agents →</a></p>
+    </details>
+  </div>
+</article>
