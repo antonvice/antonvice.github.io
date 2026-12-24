@@ -1,25 +1,15 @@
+---
+import Blog from '../components/Blog.astro';
+---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Anton Vice’s profile, AI engineering projects, research papers, and résumés.">
+    <meta name="description" content="Anton Vice’s profile, AI engineering projects, research papers, blog posts, and résumés.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <title>Anton Vice · The AI Whisperer</title>
-    <script>
-      // Astro serves public/ at the site root. A directly opened source file lives two levels below it.
-      if (location.protocol === "file:" && location.pathname.endsWith("/src/pages/index.html")) {
-        const base = document.createElement("base");
-        base.href = "../../public/";
-        document.head.append(base);
-        document.addEventListener("DOMContentLoaded", () => {
-          for (const link of document.querySelectorAll('a[href^="#"]')) {
-            link.href = new URL(link.getAttribute("href"), location.href);
-          }
-        });
-      }
-    </script>
-    <style>
+    <style is:inline>
       * { box-sizing: border-box; }
       html { min-height: 100%; color-scheme: dark; background: #020705 url("images/retro-space-sky.webp") center / cover no-repeat fixed; }
       [id] { scroll-margin-top: 12px; }
@@ -288,7 +278,7 @@
         @keyframes type-title { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
       }
     </style>
-    <script defer src="pixel-banner.js"></script>
+    <script is:inline defer src="pixel-banner.js"></script>
   </head>
   <body>
     <header class="site-header" id="top">
@@ -322,9 +312,10 @@
 
     <nav class="contents" id="index" aria-label="On this page">
       <span aria-hidden="true">jump to</span>
-      <a href="#profile">profile</a><a href="#projects">projects</a><a href="#research">research</a>
+      <a href="#profile">profile</a><a href="#blog">blog</a><a href="#projects">projects</a><a href="#research">research</a>
     </nav>
     <main>
+    <div id="home-content">
     <div class="page">
       <div class="intro-column">
         <section id="profile" aria-labelledby="profile-heading">
@@ -478,6 +469,8 @@
         </picture>
       </aside>
     </div>
+
+    <Blog />
 
     <section class="shelf" id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">projects / <span lang="ja">制作</span></h2>
@@ -700,13 +693,21 @@
       </article>
     </section>
 
+    </div>
+    <article id="reader" hidden aria-labelledby="post-title">
+      <a href="#blog" class="back">← Back to blog</a>
+      <time></time>
+      <h1 id="post-title" tabindex="-1"></h1>
+      <div id="post-body"></div>
+      <a href="#blog" class="back">← Back to blog</a>
+    </article>
     </main>
     <hr>
 
     <footer>
       <p>thanks for visiting. <span lang="ja">またね</span> <span aria-hidden="true">(^_^)ノ</span> · <a href="#index">back to index</a></p>
     </footer>
-    <script>
+    <script is:inline>
       async function github(path) {
         const response = await fetch("https://api.github.com/" + path);
         if (!response.ok) throw new Error("GitHub returned " + response.status);

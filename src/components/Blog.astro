@@ -1,0 +1,142 @@
+---
+import { getAllPosts, formatDate } from '../lib/posts';
+
+const posts = getAllPosts();
+const [latest, ...others] = posts;
+---
+<section class="shelf" id="blog" aria-labelledby="blog-heading">
+  <h2 id="blog-heading">blog / <span lang="ja">ブログ</span></h2>
+  <div class="featured">
+    <div>
+      <strong>★ Featured</strong>
+      <time>{formatDate(latest.date)}</time>
+      <a href={'#read/' + latest.slug}>{latest.title}</a>
+      <p>{latest.excerpt}</p>
+    </div>
+    <div>
+      {others.slice(0, 2).map(post => (
+        <div>
+          <time>{formatDate(post.date)}</time>
+          <a href={'#read/' + post.slug}>{post.title}</a>
+        </div>
+      ))}
+    </div>
+  </div>
+  <h3>All posts · {posts.length}</h3>
+  <ol tabindex="0" aria-label="All blog posts, newest first">
+    {posts.map(post => (
+      <li>
+        <time>{post.slug.slice(0, 10)}</time>
+        <a href={'#read/' + post.slug}>{post.title}</a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style is:global>
+  #blog .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 20px; }
+  #blog .featured strong { color: #ffe792; margin-right: 1em; }
+  #blog time, #reader time { font: 13px/1.5 "Courier New", monospace; color: #a0d7b3; }
+  #blog .featured a { display: block; font: bold 19px/1.22 Georgia, serif; margin-top: 5px; text-decoration: none; }
+  #blog .featured > div:first-child a { font-size: clamp(25px, 3vw, 34px); color: #efffe5; }
+  #blog .featured p { margin: 10px 0 0; font: 17px/1.45 Georgia, serif; }
+  #blog .featured > div > div + div { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #236440; }
+  #blog h3 { background: #00230eda; padding: 7px 16px; margin: 0; font-size: 14px; }
+  #blog ol { list-style: none; margin: 0; padding: 0; max-height: 18rem; overflow-y: auto; scrollbar-color: #27ae60 #001307; }
+  #blog li { display: grid; grid-template-columns: 7rem 1fr; gap: 4px; padding: 10px 16px; border-top: 1px dashed #1a6037; }
+  #blog li:focus-within, #blog li:hover { background: #00481f99; }
+  #blog a { overflow-wrap: anywhere; }
+  #reader { min-height: 100vh; max-width: 760px; margin: auto; padding: clamp(16px, 4vw, 45px); background: #020b07; border: 3px ridge #69a58b; font: 18px/1.65 Georgia, serif; overflow-wrap: anywhere; }
+  #reader .back { display: block; width: fit-content; font: bold 15px/2 monospace; }
+  #reader time { display: block; margin-top: 24px; }
+  #reader h1 { color: #ffe792; font-size: clamp(30px, 5vw, 48px); letter-spacing: -.02em; }
+  #reader h2, #reader h3 { background: none; border: none; margin: 1.6em 0 .4em; padding: 0; color: #9effdc; font-size: 1.35em; line-height: 1.25; text-shadow: none !important; }
+  #reader h2::after { display: none; }
+  #reader pre, #reader table { display: block; overflow-x: auto; font-size: 14px; }
+  #reader pre, #reader blockquote { margin: 1em 0; padding: .75em 1em; border-left: 2px solid #56da8c; background: #092016; }
+  #reader img, #reader iframe { max-width: 100%; height: auto; }
+  #reader iframe { display: block; width: 100%; height: 720px; }
+  #reader figure { margin: 1em 0; }
+  #reader td, #reader th { padding: 5px 10px; border: 1px solid #37624f; }
+  @media (max-width: 700px) {
+    #blog .featured, #blog li { grid-template-columns: 1fr; }
+    #blog .featured { padding: 15px; gap: 16px; }
+  }
+</style>
+
+<script>
+  const home = document.querySelector<HTMLElement>('#home-content')!;
+  const reader = document.querySelector<HTMLElement>('#reader')!;
+  const title = reader.querySelector('h1')!;
+  const body = reader.querySelector('#post-body')!;
+  const homeTitle = document.title;
+  let pending: AbortController | undefined;
+  let origin: HTMLAnchorElement | null = null;
+  let scrollTop = 0;
+
+  document.querySelector('#blog')!.addEventListener('click', event => {
+    if (event.target instanceof HTMLAnchorElement && !event.metaKey && !event.ctrlKey) {
+      origin = event.target;
+      scrollTop = window.scrollY;
+    }
+  });
+
+  reader.querySelectorAll('.back').forEach(back => {
+    back.addEventListener('click', event => {
+      if (origin) {
+        event.preventDefault();
+        history.back();
+      }
+    });
+  });
+
+  async function showPost() {
+    pending?.abort();
+    const link = Array.from(document.querySelectorAll<HTMLAnchorElement>('#blog li a'))
+      .find(item => item.hash === location.hash);
+    if (!link) {
+      if (reader.hidden) return;
+      reader.hidden = true;
+      body.replaceChildren();
+      home.hidden = false;
+      document.title = homeTitle;
+      if (origin && (!location.hash || location.hash === '#blog')) {
+        origin.focus({ preventScroll: true });
+        window.scrollTo(0, scrollTop);
+      } else {
+        document.getElementById(location.hash.slice(1) || 'blog')?.scrollIntoView();
+      }
+      return;
+    }
+
+    const url = '/blog/' + link.hash.slice('#read/'.length) + '/';
+    pending = new AbortController();
+    const { signal } = pending;
+    if (origin?.hash !== location.hash) origin = null;
+    home.hidden = true;
+    reader.hidden = false;
+    title.textContent = link.textContent;
+    document.title = title.textContent + ' · Anton Vice';
+    reader.querySelector('time')!.textContent = link.previousElementSibling!.textContent;
+    body.textContent = 'Loading…';
+    title.focus({ preventScroll: true });
+    reader.scrollIntoView();
+    try {
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error('Post unavailable');
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const content = page.querySelector('.prose');
+      if (!content) throw new Error('Missing article');
+      if (!signal.aborted) body.replaceChildren(content);
+    } catch {
+      if (signal.aborted) return;
+      const fallback = document.createElement('a');
+      fallback.href = url;
+      fallback.textContent = 'Open the full article';
+      body.replaceChildren('Couldn’t load this post. ', fallback);
+    }
+  }
+
+  window.addEventListener('hashchange', showPost);
+  showPost();
+</script>
